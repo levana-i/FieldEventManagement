@@ -1,0 +1,42 @@
+@host = http://localhost:5203
+@agentKey = <value of Agent:ApiKey from user-secrets>
+
+### New event (201 Created)
+POST {{host}}/api/ingestion/events
+Content-Type: application/json
+X-Agent-Key: {{agentKey}}
+
+{
+  "source": "monitoring",
+  "externalId": "ALERT-1001",
+  "title": "Pump pressure low",
+  "description": "Pressure below threshold for 5 minutes",
+  "location": "Plant 2, Pump room",
+  "occurredAt": "2026-01-15T08:30:00Z"
+}
+
+### Duplicate event: send the same request again (200 OK, duplicate: true)
+POST {{host}}/api/ingestion/events
+Content-Type: application/json
+X-Agent-Key: {{agentKey}}
+
+{
+  "source": "monitoring",
+  "externalId": "ALERT-1001",
+  "title": "Pump pressure low",
+  "description": "Pressure below threshold for 5 minutes",
+  "location": "Plant 2, Pump room",
+  "occurredAt": "2026-01-15T08:30:00Z"
+}
+
+### Invalid API key (401 Unauthorized)
+POST {{host}}/api/ingestion/events
+Content-Type: application/json
+X-Agent-Key: wrong-key
+
+{
+  "source": "monitoring",
+  "externalId": "ALERT-1002",
+  "title": "Pump pressure low",
+  "occurredAt": "2026-01-15T08:30:00Z"
+}

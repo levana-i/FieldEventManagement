@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/agent/">
+    <Project Path="agent/FieldEvents.Agent/FieldEvents.Agent.csproj" />
+    <Project Path="agent/FieldEvents.Agent.Tests/FieldEvents.Agent.Tests.csproj" />
+  </Folder>
+  <Folder Name="/backend/">
+    <Project Path="backend/FieldEvents.Api/FieldEvents.Api.csproj" />
+    <Project Path="backend/FieldEvents.Application/FieldEvents.Application.csproj" />
+    <Project Path="backend/FieldEvents.Domain/FieldEvents.Domain.csproj" />
+    <Project Path="backend/FieldEvents.Domain.Tests/FieldEvents.Domain.Tests.csproj" />
+    <Project Path="backend/FieldEvents.Infrastructure/FieldEvents.Infrastructure.csproj" />
+  </Folder>
+</Solution>
